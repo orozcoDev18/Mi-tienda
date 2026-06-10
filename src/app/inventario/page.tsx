@@ -120,34 +120,34 @@ export default function InventarioPage() {
       </div>
 
       <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
         <input
           type="text"
           placeholder="Buscar por nombre o código de barras..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
         />
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+      <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm dark:shadow-gray-950 overflow-x-auto">
         <table className="w-full min-w-[680px]">
-          <thead className="bg-gray-50">
+          <thead className="bg-gray-50 dark:bg-gray-800">
             <tr>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Código</th>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Producto</th>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Categoría</th>
-              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500">Costo</th>
-              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500">Precio Venta</th>
-              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500">Stock</th>
-              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500">Acciones</th>
+              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Código</th>
+              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Producto</th>
+              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Categoría</th>
+              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Costo</th>
+              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Precio Venta</th>
+              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Stock</th>
+              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y dark:divide-gray-700">
             {filtered.map((product) => {
               const lowStock = product.stock <= product.min_stock;
               return (
-                <tr key={product.id} className={`hover:bg-gray-50 ${lowStock ? "bg-red-50" : ""}`}>
+                <tr key={product.id} className={`hover:bg-gray-50 dark:hover:bg-gray-800 ${lowStock ? "bg-red-50 dark:bg-red-900/30" : ""}`}>
                   <td className="px-4 py-3 text-sm font-mono">{product.barcode}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
@@ -155,17 +155,17 @@ export default function InventarioPage() {
                       <span className={lowStock ? "text-red-700 font-medium" : ""}>{product.name}</span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-500">{(product as any).categories?.name || "-"}</td>
+                  <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{(product as any).categories?.name || "-"}</td>
                   <td className="px-4 py-3 text-sm text-right">${product.purchase_price.toLocaleString()}</td>
                   <td className="px-4 py-3 text-sm text-right font-medium">${product.sale_price.toLocaleString()}</td>
-                  <td className={`px-4 py-3 text-sm text-right font-bold ${lowStock ? "text-red-600" : "text-gray-900"}`}>
+                  <td className={`px-4 py-3 text-sm text-right font-bold ${lowStock ? "text-red-600 dark:text-red-400" : "text-gray-900"}`}>
                     {product.stock}
                     {lowStock && <span className="ml-1 text-xs text-red-500">(Mín: {product.min_stock})</span>}
                   </td>
                   <td className="px-4 py-3 text-sm text-right">
                     <div className="flex justify-end gap-2">
-                      <button onClick={() => openEdit(product)} className="p-1 hover:text-emerald-600"><Edit2 size={16} /></button>
-                      <button onClick={() => handleDelete(product.id)} className="p-1 hover:text-red-600"><Trash2 size={16} /></button>
+                      <button onClick={() => openEdit(product)} className="p-1 hover:text-emerald-600 dark:hover:text-emerald-400"><Edit2 size={16} /></button>
+                      <button onClick={() => handleDelete(product.id)} className="p-1 hover:text-red-600 dark:hover:text-red-400"><Trash2 size={16} /></button>
                     </div>
                   </td>
                 </tr>
@@ -177,7 +177,7 @@ export default function InventarioPage() {
 
       {showModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl w-full max-w-lg mx-4 p-6">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-lg mx-4 p-6">
             <h2 className="text-xl font-bold mb-6">{editing ? "Editar Producto" : "Nuevo Producto"}</h2>
             <div className="space-y-4">
               <div>
@@ -186,7 +186,7 @@ export default function InventarioPage() {
                   type="text"
                   value={form.barcode}
                   onChange={(e) => setForm({ ...form, barcode: e.target.value })}
-                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
                 />
               </div>
               <div>
@@ -195,7 +195,7 @@ export default function InventarioPage() {
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
                 />
               </div>
               <div>
@@ -203,7 +203,7 @@ export default function InventarioPage() {
                 <select
                   value={form.category_id}
                   onChange={(e) => setForm({ ...form, category_id: e.target.value })}
-                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
                 >
                   <option value="">Sin categoría</option>
                   {categories.map((c) => (
@@ -218,7 +218,7 @@ export default function InventarioPage() {
                     type="number"
                     value={form.purchase_price}
                     onChange={(e) => setForm({ ...form, purchase_price: Number(e.target.value) })}
-                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
                   />
                 </div>
                 <div>
@@ -227,7 +227,7 @@ export default function InventarioPage() {
                     type="number"
                     value={form.sale_price}
                     onChange={(e) => setForm({ ...form, sale_price: Number(e.target.value) })}
-                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
                   />
                 </div>
               </div>
@@ -238,7 +238,7 @@ export default function InventarioPage() {
                     type="number"
                     value={form.stock}
                     onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })}
-                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
                   />
                 </div>
                 <div>
@@ -247,13 +247,13 @@ export default function InventarioPage() {
                     type="number"
                     value={form.min_stock}
                     onChange={(e) => setForm({ ...form, min_stock: Number(e.target.value) })}
-                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
                   />
                 </div>
               </div>
             </div>
             <div className="flex gap-3 mt-6">
-              <button onClick={() => setShowModal(false)} className="flex-1 py-3 border rounded-lg font-medium hover:bg-gray-50">
+              <button onClick={() => setShowModal(false)} className="flex-1 py-3 border rounded-lg font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800">
                 Cancelar
               </button>
               <button onClick={handleSave} className="flex-1 py-3 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700">

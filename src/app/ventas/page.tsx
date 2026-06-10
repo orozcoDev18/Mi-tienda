@@ -251,10 +251,10 @@ export default function VentasPage() {
   return (
     <div className="flex min-h-screen h-dvh">
       <div className="flex-1 flex flex-col">
-        <div className="bg-white border-b p-3 md:p-4">
+        <div className="bg-white dark:bg-gray-900 border-b dark:border-gray-700 p-3 md:p-4">
           <div className="flex flex-col md:flex-row gap-2 md:gap-4">
             <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
               <input
                 ref={searchRef}
                 type="text"
@@ -266,21 +266,21 @@ export default function VentasPage() {
                     addToCart(products[0]);
                   }
                 }}
-                className="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full pl-10 pr-4 py-3 border dark:border-gray-600 rounded-lg dark:bg-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
               {showResults && products.length > 0 && (
-                <div className="absolute top-full left-0 right-0 bg-white border rounded-lg mt-1 shadow-lg z-10 max-h-60 overflow-auto">
+                <div className="absolute top-full left-0 right-0 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg mt-1 shadow-lg z-10 max-h-60 overflow-auto">
                   {products.map((product) => (
                     <button
                       key={product.id}
                       onClick={() => addToCart(product)}
-                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50"
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700"
                     >
                       <div>
                         <p className="font-medium">{product.name}</p>
-                        <p className="text-sm text-gray-500">{product.barcode}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{product.barcode}</p>
                       </div>
-                      <p className="font-bold text-emerald-600">
+                      <p className="font-bold text-emerald-600 dark:text-emerald-400">
                         ${product.sale_price.toLocaleString()}
                       </p>
                     </button>
@@ -293,14 +293,14 @@ export default function VentasPage() {
               type="text"
               placeholder="Código de barras..."
               onKeyDown={handleBarcode}
-              className="w-full md:w-48 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-center uppercase"
+              className="w-full md:w-48 px-4 py-3 border dark:border-gray-600 rounded-lg dark:bg-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-center uppercase"
             />
           </div>
         </div>
 
         <div className="flex-1 overflow-auto p-4">
           {cart.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-gray-400">
+            <div className="h-full flex items-center justify-center text-gray-400 dark:text-gray-500">
               <div className="text-center">
                 <ShoppingCartIcon className="mx-auto mb-4" size={64} />
                 <p className="text-lg">Carrito vacío</p>
@@ -312,25 +312,25 @@ export default function VentasPage() {
               {cart.map((item) => (
                 <div
                   key={item.product.id}
-                  className="bg-white rounded-lg p-3 md:p-4 flex items-center gap-2 md:gap-4 shadow-sm"
+                  className="bg-white dark:bg-gray-900 rounded-lg p-3 md:p-4 flex items-center gap-2 md:gap-4 shadow-sm dark:shadow-gray-950"
                 >
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-sm md:text-base truncate">{item.product.name}</p>
-                    <p className="text-xs md:text-sm text-gray-500">
+                    <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
                       ${item.product.sale_price.toLocaleString()} c/u
                     </p>
                   </div>
                   <div className="flex items-center gap-1 md:gap-2 shrink-0">
                     <button
                       onClick={() => updateQuantity(item.product.id, -1)}
-                      className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200"
+                      className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700"
                     >
                       <Minus size={14} />
                     </button>
                     <span className="w-6 md:w-8 text-center font-bold text-sm md:text-base">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.product.id, 1)}
-                      className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200"
+                      className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700"
                     >
                       <Plus size={14} />
                     </button>
@@ -340,7 +340,7 @@ export default function VentasPage() {
                   </p>
                   <button
                     onClick={() => removeItem(item.product.id)}
-                    className="text-red-400 hover:text-red-600 shrink-0"
+                    className="text-red-400 dark:text-red-400 hover:text-red-600 dark:hover:text-red-400 shrink-0"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -350,17 +350,17 @@ export default function VentasPage() {
           )}
         </div>
 
-        <div className="bg-white border-t p-3 md:p-4">
+        <div className="bg-white dark:bg-gray-900 border-t dark:border-gray-700 p-3 md:p-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
             <div className="relative">
               <div className="flex items-center gap-2">
-                <User size={18} className="text-gray-400 shrink-0" />
+                <User size={18} className="text-gray-400 dark:text-gray-500 shrink-0" />
                 <input
                   type="text"
                   placeholder="Cliente (opcional)..."
                   value={customerSearch}
                   onChange={(e) => setCustomerSearch(e.target.value)}
-                  className="w-full md:w-auto border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full md:w-auto border dark:border-gray-600 rounded px-3 py-2 text-sm dark:bg-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
                 {customer && (
                   <button
@@ -368,14 +368,14 @@ export default function VentasPage() {
                       setCustomer(null);
                       setCustomerSearch("");
                     }}
-                    className="text-red-400 hover:text-red-600 shrink-0"
+                    className="text-red-400 dark:text-red-400 hover:text-red-600 dark:hover:text-red-400 shrink-0"
                   >
                     <X size={16} />
                   </button>
                 )}
               </div>
               {showCustomers && customers.length > 0 && (
-                <div className="absolute bottom-full left-0 bg-white border rounded-lg mb-1 shadow-lg z-10 w-full md:w-64">
+                <div className="absolute bottom-full left-0 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg mb-1 shadow-lg z-10 w-full md:w-64">
                   {customers.map((c) => (
                     <button
                       key={c.id}
@@ -384,17 +384,17 @@ export default function VentasPage() {
                         setCustomerSearch(c.name);
                         setShowCustomers(false);
                       }}
-                      className="w-full text-left px-4 py-2 hover:bg-gray-50"
+                      className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700"
                     >
                       <p className="font-medium">{c.name}</p>
-                      <p className="text-sm text-gray-500">{c.phone}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{c.phone}</p>
                     </button>
                   ))}
                 </div>
               )}
             </div>
             <div className="text-right">
-              <p className="text-xs md:text-sm text-gray-500">Total</p>
+              <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">Total</p>
               <p className="text-2xl md:text-3xl font-bold">${total.toLocaleString()}</p>
             </div>
           </div>
@@ -426,10 +426,10 @@ export default function VentasPage() {
 
       {showPaymentModal && (
         <div className="fixed inset-0 bg-black/50 flex items-end md:items-center justify-center z-50">
-          <div className="bg-white rounded-t-2xl md:rounded-2xl w-full max-w-lg md:mx-4 p-5 md:p-6 max-h-[90vh] overflow-auto">
+          <div className="bg-white dark:bg-gray-900 rounded-t-2xl md:rounded-2xl w-full max-w-lg md:mx-4 p-5 md:p-6 max-h-[90vh] overflow-auto">
             <div className="flex items-center justify-between mb-4 md:mb-6">
               <h2 className="text-lg md:text-xl font-bold">Cobrar</h2>
-              <button onClick={closePayment} className="text-gray-400 hover:text-gray-600">
+              <button onClick={closePayment} className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300">
                 <X size={24} />
               </button>
             </div>
@@ -442,19 +442,19 @@ export default function VentasPage() {
                   <select
                     value={payment.method}
                     onChange={(e) => updatePayment(index, { method: e.target.value as Payment["method"] })}
-                    className="border rounded-lg px-3 py-2 text-sm flex-1 md:flex-none"
+                    className="border dark:border-gray-600 rounded-lg px-3 py-2 text-sm flex-1 md:flex-none dark:bg-gray-800 dark:text-gray-100"
                   >
                     <option value="cash">Efectivo</option>
                     <option value="transfer">Transferencia</option>
                     <option value="card">Tarjeta</option>
                   </select>
                   <div className="relative flex-[2]">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">$</span>
                     <input
                       type="number"
                       value={payment.amount || ""}
                       onChange={(e) => updatePayment(index, { amount: Number(e.target.value) || 0 })}
-                      className="w-full pl-8 pr-4 py-2 border rounded-lg"
+                      className="w-full pl-8 pr-4 py-2 border dark:border-gray-600 rounded-lg dark:bg-gray-800 dark:text-gray-100"
                       placeholder="0"
                     />
                   </div>
@@ -469,18 +469,18 @@ export default function VentasPage() {
 
             <button
               onClick={addPaymentMethod}
-              className="w-full py-2 border-2 border-dashed border-gray-300 rounded-lg text-sm text-gray-500 hover:border-gray-400 mb-4"
+              className="w-full py-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 mb-4"
             >
               + Añadir otro método de pago
             </button>
 
-            <div className="border-t pt-4 space-y-2 mb-6">
+            <div className="border-t dark:border-gray-700 pt-4 space-y-2 mb-6">
               <div className="flex justify-between text-sm">
                 <span>Total pagado</span>
                 <span className="font-bold">${totalPayments.toLocaleString()}</span>
               </div>
               {totalPayments >= total && (
-                <div className="flex justify-between text-sm text-emerald-600">
+                <div className="flex justify-between text-sm text-emerald-600 dark:text-emerald-400">
                   <span>Cambio</span>
                   <span className="font-bold">${change.toLocaleString()}</span>
                 </div>

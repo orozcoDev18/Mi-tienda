@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ShoppingCart,
   Package,
@@ -14,10 +14,13 @@ import {
   X,
   LogOut,
   User,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { useState } from "react";
 import { useStore } from "@/store/store-context";
 import { useAuth } from "@/store/auth-context";
+import { useTheme } from "@/store/theme-context";
 import toast from "react-hot-toast";
 
 const navItems = [
@@ -31,13 +34,16 @@ const navItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const { store } = useStore();
   const { user, logout } = useAuth();
+  const { dark, toggle } = useTheme();
 
   const handleLogout = async () => {
     await logout();
     toast.success("Sesión cerrada");
+    router.push("/login");
   };
 
   return (
@@ -57,19 +63,19 @@ export default function Sidebar() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r transform transition-transform duration-200 ease-in-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-gray-900 border-r dark:border-gray-800 transform transition-transform duration-200 ease-in-out lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex flex-col h-full">
-          <div className="p-6 border-b">
+          <div className="p-6 border-b dark:border-gray-800">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center">
                 <Store className="text-white" size={20} />
               </div>
               <div>
                 <h1 className="font-bold text-sm">{store?.name || "Mi Tienda"}</h1>
-                <p className="text-xs text-gray-500">Punto de Venta</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Punto de Venta</p>
               </div>
             </div>
           </div>
@@ -84,8 +90,8 @@ export default function Sidebar() {
                   onClick={() => setOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     active
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-gray-600 hover:bg-gray-100"
+                      ? "bg-emerald-50 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400"
+                      : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}
                 >
                   <item.icon size={20} />
@@ -95,10 +101,17 @@ export default function Sidebar() {
             })}
           </nav>
 
-          <div className="p-4 border-t">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
-                <User size={16} className="text-gray-500" />
+          <div className="p-4 border-t dark:border-gray-800 space-y-2">
+            <button
+              onClick={toggle}
+              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+            >
+              {dark ? <Sun size={16} /> : <Moon size={16} />}
+              {dark ? "Modo Claro" : "Modo Oscuro"}
+            </button>
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
+                <User size={16} className="text-gray-500 dark:text-gray-400" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{user?.email || "Usuario"}</p>
@@ -106,7 +119,7 @@ export default function Sidebar() {
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-colors"
             >
               <LogOut size={16} />
               Cerrar Sesión

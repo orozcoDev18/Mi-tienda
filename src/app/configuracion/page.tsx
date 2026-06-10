@@ -114,25 +114,25 @@ export default function ConfiguracionPage() {
     <div className="p-4 md:p-6 max-w-3xl mx-auto">
       <h1 className="text-xl md:text-2xl font-bold mb-6">Configuración</h1>
 
-      <div className="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-6">
+      <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm dark:shadow-gray-950 p-5 md:p-6 mb-6">
         <div className="flex items-center gap-3 mb-6">
-          <StoreIcon size={24} className="text-emerald-600" />
+          <StoreIcon size={24} className="text-emerald-600 dark:text-emerald-400" />
           <h2 className="text-lg font-bold">Identidad del Negocio</h2>
         </div>
 
         <div className="space-y-4">
           <div className="flex flex-col md:flex-row items-center md:items-center gap-4 md:gap-6 mb-6">
-            <div className="w-20 h-20 md:w-24 md:h-24 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
+            <div className="w-20 h-20 md:w-24 md:h-24 bg-gray-100 dark:bg-gray-800 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
               {store?.logo_url ? (
                 <img src={store.logo_url} alt="Logo" className="w-full h-full object-cover" />
               ) : (
-                <StoreIcon size={32} className="text-gray-400" />
+                <StoreIcon size={32} className="text-gray-400 dark:text-gray-500" />
               )}
             </div>
             <div className="w-full md:w-auto">
               <label className="block text-sm font-medium mb-2">Logotipo</label>
               <input type="file" accept="image/*" onChange={handleLogoUpload}
-                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
+                className="block w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-emerald-50 dark:file:bg-emerald-900/50 file:text-emerald-700 dark:file:text-emerald-400 hover:file:bg-emerald-100 dark:hover:file:bg-emerald-900/70" />
             </div>
           </div>
 
@@ -140,12 +140,12 @@ export default function ConfiguracionPage() {
             <div>
               <label className="block text-sm font-medium mb-1">Nombre de la Tienda</label>
               <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                className="w-full border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">NIT / RUT</label>
               <input type="text" value={form.nit} onChange={(e) => setForm({ ...form, nit: e.target.value })}
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                className="w-full border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
 
@@ -153,25 +153,25 @@ export default function ConfiguracionPage() {
             <div>
               <label className="block text-sm font-medium mb-1">Dirección</label>
               <input type="text" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })}
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                className="w-full border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Teléfono</label>
               <input type="text" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                className="w-full border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
 
           <div>
             <label className="block text-sm font-medium mb-1">Encabezado del Ticket</label>
             <input type="text" value={form.ticket_header} onChange={(e) => setForm({ ...form, ticket_header: e.target.value })}
-              placeholder="Gracias por su compra!" className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              placeholder="Gracias por su compra!" className="w-full border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
           <div>
             <label className="block text-sm font-medium mb-1">Pie del Ticket</label>
             <input type="text" value={form.ticket_footer} onChange={(e) => setForm({ ...form, ticket_footer: e.target.value })}
-              placeholder="Vuelva pronto!" className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              placeholder="Vuelva pronto!" className="w-full border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
           <button onClick={handleSaveStore}
@@ -181,10 +181,10 @@ export default function ConfiguracionPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm p-5 md:p-6">
+      <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm dark:shadow-gray-950 p-5 md:p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <Tag size={24} className="text-emerald-600" />
+            <Tag size={24} className="text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-lg font-bold">Categorías</h2>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function ConfiguracionPage() {
           <input type="text" placeholder="Nueva categoría..." value={newCategory}
             onChange={(e) => setNewCategory(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAddCategory()}
-            className="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm md:text-base" />
+            className="flex-1 border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm md:text-base" />
           <button onClick={handleAddCategory}
             className="flex items-center gap-1 md:gap-2 bg-emerald-600 text-white px-3 md:px-4 py-2 rounded-lg hover:bg-emerald-700 text-sm md:text-base shrink-0">
             <Plus size={18} /> <span className="hidden md:inline">Agregar</span><span className="md:hidden">+</span>
@@ -202,10 +202,10 @@ export default function ConfiguracionPage() {
 
         <div className="space-y-2">
           {categories.length === 0 ? (
-            <p className="text-gray-400 text-center py-4">Sin categorías</p>
+            <p className="text-gray-400 dark:text-gray-500 text-center py-4">Sin categorías</p>
           ) : (
             categories.map((cat) => (
-              <div key={cat.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+              <div key={cat.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
                 <span className="font-medium">{cat.name}</span>
                 <button onClick={() => handleDeleteCategory(cat.id)} className="text-red-400 hover:text-red-600">
                   <X size={18} />

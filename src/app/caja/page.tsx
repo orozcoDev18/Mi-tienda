@@ -94,14 +94,14 @@ export default function CajaPage() {
     return (
       <div className="p-4 md:p-6">
         <h1 className="text-xl md:text-2xl font-bold mb-6">Caja</h1>
-        <div className="bg-white rounded-xl p-6 md:p-8 shadow-sm text-center">
-          <Wallet size={48} className="mx-auto mb-4 text-gray-300" />
+        <div className="bg-white dark:bg-gray-900 rounded-xl p-6 md:p-8 shadow-sm dark:shadow-gray-950 text-center">
+          <Wallet size={48} className="mx-auto mb-4 text-gray-300 dark:text-gray-600" />
           <h2 className="text-lg md:text-xl font-bold mb-2">Caja Cerrada</h2>
-          <p className="text-gray-500 mb-6">Abre la caja para iniciar la jornada</p>
+          <p className="text-gray-500 dark:text-gray-400 mb-6">Abre la caja para iniciar la jornada</p>
           <div className="flex justify-center mb-4">
             <input type="number" placeholder="Efectivo inicial..." value={openingAmount || ""}
               onChange={(e) => setOpeningAmount(Number(e.target.value) || 0)}
-              className="w-full max-w-xs border rounded-lg px-4 py-3 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              className="w-full max-w-xs border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-3 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <button onClick={openRegister} disabled={openingAmount <= 0}
             className="bg-emerald-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-700 disabled:opacity-50 text-sm md:text-base">
@@ -123,53 +123,53 @@ export default function CajaPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-white rounded-xl p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-sm dark:shadow-gray-950">
           <div className="flex items-center gap-3 mb-2">
             <Clock size={20} className="text-blue-500" />
-            <span className="text-sm text-gray-500">Apertura</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Apertura</span>
           </div>
           <p className="text-2xl font-bold">${register.opening_balance.toLocaleString()}</p>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-400 dark:text-gray-500">
             {new Date(register.opened_at).toLocaleString()}
           </p>
         </div>
-        <div className="bg-white rounded-xl p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-sm dark:shadow-gray-950">
           <div className="flex items-center gap-3 mb-2">
             <TrendingUp size={20} className="text-emerald-500" />
-            <span className="text-sm text-gray-500">Ventas del día</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Ventas del día</span>
           </div>
           <p className="text-2xl font-bold">${totalSales.toLocaleString()}</p>
-          <p className="text-sm text-gray-400">{todaySales.length} transacciones</p>
+          <p className="text-sm text-gray-400 dark:text-gray-500">{todaySales.length} transacciones</p>
         </div>
-        <div className="bg-white rounded-xl p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-sm dark:shadow-gray-950">
           <div className="flex items-center gap-3 mb-2">
             <DollarSign size={20} className="text-amber-500" />
-            <span className="text-sm text-gray-500">Efectivo en caja</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Efectivo en caja</span>
           </div>
           <p className="text-2xl font-bold">${(register.opening_balance + cashInRegister).toLocaleString()}</p>
-          <p className="text-sm text-gray-400">base + ventas en efectivo</p>
+          <p className="text-sm text-gray-400 dark:text-gray-500">base + ventas en efectivo</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
-        <div className="p-4 border-b">
+      <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm dark:shadow-gray-950 overflow-x-auto">
+        <div className="p-4 border-b dark:border-gray-700">
           <h2 className="font-bold">Ventas del día</h2>
         </div>
         <table className="w-full min-w-[600px]">
-          <thead className="bg-gray-50">
+          <thead className="bg-gray-50 dark:bg-gray-800">
             <tr>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Hora</th>
-              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500"># Factura</th>
-              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500">Total</th>
-              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500">Método</th>
+              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Hora</th>
+              <th className="text-left px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400"># Factura</th>
+              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Total</th>
+              <th className="text-right px-4 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">Método</th>
             </tr>
           </thead>
           <tbody className="divide-y">
             {todaySales.length === 0 ? (
-              <tr><td colSpan={4} className="text-center py-8 text-gray-400">Sin ventas hoy</td></tr>
+              <tr><td colSpan={4} className="text-center py-8 text-gray-400 dark:text-gray-500">Sin ventas hoy</td></tr>
             ) : (
               todaySales.map((sale) => (
-                <tr key={sale.id} className="hover:bg-gray-50">
+                <tr key={sale.id} className="hover:bg-gray-50 dark:hover:bg-gray-800">
                   <td className="px-4 py-3 text-sm">
                     {new Date(sale.created_at).toLocaleTimeString()}
                   </td>
@@ -177,7 +177,7 @@ export default function CajaPage() {
                   <td className="px-4 py-3 text-sm text-right font-medium">${sale.total.toLocaleString()}</td>
                   <td className="px-4 py-3 text-sm text-right">
                     {(sale as any).payments?.map((p: Payment) => (
-                      <span key={p.id} className="inline-block bg-gray-100 rounded px-2 py-0.5 text-xs ml-1">
+                      <span key={p.id} className="inline-block bg-gray-100 dark:bg-gray-700 rounded px-2 py-0.5 text-xs ml-1">
                         {p.method === "cash" ? "Efectivo" : p.method === "transfer" ? "Transferencia" : "Tarjeta"}
                       </span>
                     ))}
@@ -191,22 +191,22 @@ export default function CajaPage() {
 
       {showCloseModal && (
         <div className="fixed inset-0 bg-black/50 flex items-end md:items-center justify-center z-50">
-          <div className="bg-white rounded-t-2xl md:rounded-2xl w-full max-w-md md:mx-4 p-5 md:p-6">
+          <div className="bg-white dark:bg-gray-900 rounded-t-2xl md:rounded-2xl w-full max-w-md md:mx-4 p-5 md:p-6">
             <div className="flex items-center justify-between mb-4 md:mb-6">
               <h2 className="text-lg md:text-xl font-bold">Cierre de Caja</h2>
-              <button onClick={() => setShowCloseModal(false)} className="text-gray-400"><X size={24} /></button>
+              <button onClick={() => setShowCloseModal(false)} className="text-gray-400 dark:text-gray-500"><X size={24} /></button>
             </div>
 
             <div className="space-y-3 md:space-y-4 mb-6">
-              <div className="flex justify-between p-3 bg-gray-50 rounded-lg text-sm md:text-base">
+              <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm md:text-base">
                 <span>Efectivo inicial</span>
                 <span className="font-bold">${register.opening_balance.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between p-3 bg-gray-50 rounded-lg text-sm md:text-base">
+              <div className="flex justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm md:text-base">
                 <span>Ventas en efectivo</span>
                 <span className="font-bold">${cashInRegister.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between p-3 bg-emerald-50 rounded-lg text-sm md:text-base">
+              <div className="flex justify-between p-3 bg-emerald-50 dark:bg-emerald-900/50 rounded-lg text-sm md:text-base">
                 <span className="font-medium">Efectivo esperado</span>
                 <span className="font-bold">${(register.opening_balance + cashInRegister).toLocaleString()}</span>
               </div>
@@ -214,12 +214,12 @@ export default function CajaPage() {
                 <label className="block text-sm font-medium mb-1">Efectivo real contado</label>
                 <input type="number" value={closingAmount || ""}
                   onChange={(e) => setClosingAmount(Number(e.target.value) || 0)}
-                  className="w-full border rounded-lg px-4 py-3 text-center text-xl md:text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  className="w-full border rounded-lg dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 px-4 py-3 text-center text-xl md:text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
               {closingAmount > 0 && (
-                <div className={`flex justify-between p-3 rounded-lg text-sm md:text-base ${closingAmount === register.opening_balance + cashInRegister ? "bg-green-50" : "bg-yellow-50"}`}>
+                <div className={`flex justify-between p-3 rounded-lg text-sm md:text-base ${closingAmount === register.opening_balance + cashInRegister ? "bg-green-50 dark:bg-green-900/30" : "bg-yellow-50 dark:bg-yellow-900/30"}`}>
                   <span>Diferencia</span>
-                  <span className={`font-bold ${closingAmount === register.opening_balance + cashInRegister ? "text-green-600" : "text-yellow-600"}`}>
+                  <span className={`font-bold ${closingAmount === register.opening_balance + cashInRegister ? "text-green-600 dark:text-green-400" : "text-yellow-600 dark:text-yellow-400"}`}>
                     ${(closingAmount - (register.opening_balance + cashInRegister)).toLocaleString()}
                   </span>
                 </div>
