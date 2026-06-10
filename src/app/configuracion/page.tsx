@@ -111,32 +111,32 @@ export default function ConfiguracionPage() {
   };
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6">Configuración</h1>
+    <div className="p-4 md:p-6 max-w-3xl mx-auto">
+      <h1 className="text-xl md:text-2xl font-bold mb-6">Configuración</h1>
 
-      <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
+      <div className="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-6">
         <div className="flex items-center gap-3 mb-6">
           <StoreIcon size={24} className="text-emerald-600" />
           <h2 className="text-lg font-bold">Identidad del Negocio</h2>
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center gap-6 mb-6">
-            <div className="w-24 h-24 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden">
+          <div className="flex flex-col md:flex-row items-center md:items-center gap-4 md:gap-6 mb-6">
+            <div className="w-20 h-20 md:w-24 md:h-24 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
               {store?.logo_url ? (
                 <img src={store.logo_url} alt="Logo" className="w-full h-full object-cover" />
               ) : (
                 <StoreIcon size={32} className="text-gray-400" />
               )}
             </div>
-            <div>
+            <div className="w-full md:w-auto">
               <label className="block text-sm font-medium mb-2">Logotipo</label>
               <input type="file" accept="image/*" onChange={handleLogoUpload}
-                className="block text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
+                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium mb-1">Nombre de la Tienda</label>
               <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -149,7 +149,7 @@ export default function ConfiguracionPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium mb-1">Dirección</label>
               <input type="text" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })}
@@ -175,13 +175,13 @@ export default function ConfiguracionPage() {
           </div>
 
           <button onClick={handleSaveStore}
-            className="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-700">
+            className="flex items-center justify-center gap-2 bg-emerald-600 text-white w-full md:w-auto px-6 py-3 rounded-lg font-medium hover:bg-emerald-700">
             <Save size={20} /> Guardar Configuración
           </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm p-6">
+      <div className="bg-white rounded-xl shadow-sm p-5 md:p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <Tag size={24} className="text-emerald-600" />
@@ -193,10 +193,10 @@ export default function ConfiguracionPage() {
           <input type="text" placeholder="Nueva categoría..." value={newCategory}
             onChange={(e) => setNewCategory(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAddCategory()}
-            className="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            className="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm md:text-base" />
           <button onClick={handleAddCategory}
-            className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700">
-            <Plus size={20} /> Agregar
+            className="flex items-center gap-1 md:gap-2 bg-emerald-600 text-white px-3 md:px-4 py-2 rounded-lg hover:bg-emerald-700 text-sm md:text-base shrink-0">
+            <Plus size={18} /> <span className="hidden md:inline">Agregar</span><span className="md:hidden">+</span>
           </button>
         </div>
 

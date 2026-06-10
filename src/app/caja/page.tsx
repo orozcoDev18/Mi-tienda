@@ -92,19 +92,19 @@ export default function CajaPage() {
 
   if (!register) {
     return (
-      <div className="p-6">
-        <h1 className="text-2xl font-bold mb-6">Caja</h1>
-        <div className="bg-white rounded-xl p-8 shadow-sm text-center">
+      <div className="p-4 md:p-6">
+        <h1 className="text-xl md:text-2xl font-bold mb-6">Caja</h1>
+        <div className="bg-white rounded-xl p-6 md:p-8 shadow-sm text-center">
           <Wallet size={48} className="mx-auto mb-4 text-gray-300" />
-          <h2 className="text-xl font-bold mb-2">Caja Cerrada</h2>
+          <h2 className="text-lg md:text-xl font-bold mb-2">Caja Cerrada</h2>
           <p className="text-gray-500 mb-6">Abre la caja para iniciar la jornada</p>
-          <div className="flex justify-center gap-4 mb-4">
-            <input type="number" placeholder="Efectivo inicial para cambio..." value={openingAmount || ""}
+          <div className="flex justify-center mb-4">
+            <input type="number" placeholder="Efectivo inicial..." value={openingAmount || ""}
               onChange={(e) => setOpeningAmount(Number(e.target.value) || 0)}
-              className="w-64 border rounded-lg px-4 py-3 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              className="w-full max-w-xs border rounded-lg px-4 py-3 text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <button onClick={openRegister} disabled={openingAmount <= 0}
-            className="bg-emerald-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-700 disabled:opacity-50">
+            className="bg-emerald-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-700 disabled:opacity-50 text-sm md:text-base">
             Abrir Caja
           </button>
         </div>
@@ -113,11 +113,11 @@ export default function CajaPage() {
   }
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Caja</h1>
+    <div className="p-4 md:p-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+        <h1 className="text-xl md:text-2xl font-bold">Caja</h1>
         <button onClick={() => setShowCloseModal(true)}
-          className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+          className="bg-red-600 text-white px-4 py-2.5 rounded-lg hover:bg-red-700 text-sm md:text-base self-start md:self-auto">
           Cerrar Caja
         </button>
       </div>
@@ -151,11 +151,11 @@ export default function CajaPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
         <div className="p-4 border-b">
           <h2 className="font-bold">Ventas del día</h2>
         </div>
-        <table className="w-full">
+        <table className="w-full min-w-[600px]">
           <thead className="bg-gray-50">
             <tr>
               <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Hora</th>
@@ -190,23 +190,23 @@ export default function CajaPage() {
       </div>
 
       {showCloseModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl w-full max-w-md mx-4 p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold">Cierre de Caja</h2>
+        <div className="fixed inset-0 bg-black/50 flex items-end md:items-center justify-center z-50">
+          <div className="bg-white rounded-t-2xl md:rounded-2xl w-full max-w-md md:mx-4 p-5 md:p-6">
+            <div className="flex items-center justify-between mb-4 md:mb-6">
+              <h2 className="text-lg md:text-xl font-bold">Cierre de Caja</h2>
               <button onClick={() => setShowCloseModal(false)} className="text-gray-400"><X size={24} /></button>
             </div>
 
-            <div className="space-y-4 mb-6">
-              <div className="flex justify-between p-3 bg-gray-50 rounded-lg">
+            <div className="space-y-3 md:space-y-4 mb-6">
+              <div className="flex justify-between p-3 bg-gray-50 rounded-lg text-sm md:text-base">
                 <span>Efectivo inicial</span>
                 <span className="font-bold">${register.opening_balance.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between p-3 bg-gray-50 rounded-lg">
+              <div className="flex justify-between p-3 bg-gray-50 rounded-lg text-sm md:text-base">
                 <span>Ventas en efectivo</span>
                 <span className="font-bold">${cashInRegister.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between p-3 bg-emerald-50 rounded-lg">
+              <div className="flex justify-between p-3 bg-emerald-50 rounded-lg text-sm md:text-base">
                 <span className="font-medium">Efectivo esperado</span>
                 <span className="font-bold">${(register.opening_balance + cashInRegister).toLocaleString()}</span>
               </div>
@@ -214,10 +214,10 @@ export default function CajaPage() {
                 <label className="block text-sm font-medium mb-1">Efectivo real contado</label>
                 <input type="number" value={closingAmount || ""}
                   onChange={(e) => setClosingAmount(Number(e.target.value) || 0)}
-                  className="w-full border rounded-lg px-4 py-3 text-center text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  className="w-full border rounded-lg px-4 py-3 text-center text-xl md:text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
               {closingAmount > 0 && (
-                <div className={`flex justify-between p-3 rounded-lg ${closingAmount === register.opening_balance + cashInRegister ? "bg-green-50" : "bg-yellow-50"}`}>
+                <div className={`flex justify-between p-3 rounded-lg text-sm md:text-base ${closingAmount === register.opening_balance + cashInRegister ? "bg-green-50" : "bg-yellow-50"}`}>
                   <span>Diferencia</span>
                   <span className={`font-bold ${closingAmount === register.opening_balance + cashInRegister ? "text-green-600" : "text-yellow-600"}`}>
                     ${(closingAmount - (register.opening_balance + cashInRegister)).toLocaleString()}
@@ -227,7 +227,7 @@ export default function CajaPage() {
             </div>
 
             <button onClick={closeRegister}
-              className="w-full py-3 bg-red-600 text-white rounded-lg font-bold hover:bg-red-700">
+              className="w-full py-3 bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 text-sm md:text-base">
               Confirmar Cierre
             </button>
           </div>

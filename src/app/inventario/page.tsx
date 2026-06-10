@@ -111,11 +111,11 @@ export default function InventarioPage() {
   );
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Inventario</h1>
-        <button onClick={openNew} className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700">
-          <Plus size={20} /> Nuevo Producto
+    <div className="p-4 md:p-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+        <h1 className="text-xl md:text-2xl font-bold">Inventario</h1>
+        <button onClick={openNew} className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2.5 rounded-lg hover:bg-emerald-700 self-start md:self-auto text-sm md:text-base">
+          <Plus size={18} /> Nuevo Producto
         </button>
       </div>
 
@@ -130,8 +130,8 @@ export default function InventarioPage() {
         />
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <table className="w-full">
+      <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <table className="w-full min-w-[680px]">
           <thead className="bg-gray-50">
             <tr>
               <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Código</th>
@@ -211,7 +211,7 @@ export default function InventarioPage() {
                   ))}
                 </select>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-1">Precio de Compra</label>
                   <input
@@ -231,7 +231,7 @@ export default function InventarioPage() {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-1">Stock Actual</label>
                   <input
